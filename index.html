@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c9933a;
+    --gold-light: #e8c068;
+    --gold-pale: #f5e8c0;
+    --cream: #fdf6e3;
+    --cream-dark: #f0e4c0;
+    --rose: #7a2535;
+    --rose-light: #c4566a;
+    --rose-pale: #f5d0d8;
+    --deep: #1a0a10;
+    --deep2: #2a0f18;
+    --teal: #2a6b6b;
+    --teal-light: #4db8b8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--deep);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ---- CONFETTI CANVAS ---- */
+  #confetti {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  /* ---- STARS ---- */
+  #stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 1.2rem 2rem;
+    background: linear-gradient(to bottom, rgba(26,10,16,0.97), transparent);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  nav a {
+    color: var(--gold-light);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+  }
+  nav a:hover { opacity: 1; }
+
+  section { position: relative; z-index: 1; }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    background: radial-gradient(ellipse at 50% 30%, #3b1020 0%, #1a0a10 55%, #0d0508 100%);
+  }
+
+  /* Lanterns */
+  .lanterns {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  .lantern {
+    animation: swing 4s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  .lantern:nth-child(2) { animation-delay: -1.3s; animation-duration: 3.5s; }
+  .lantern:nth-child(3) { animation-delay: -2.6s; animation-duration: 4.5s; }
+
+  @keyframes swing {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  .arabic-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.8rem, 10vw, 6rem);
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 80px rgba(201,147,58,0.5);
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+    color: var(--gold);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1.2s 0.2s ease both;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-style: italic;
+    color: var(--cream-dark);
+    opacity: 0.85;
+    max-width: 560px;
+    line-height: 1.7;
+    animation: fadeUp 1.2s 0.4s ease both;
+  }
+
+  .gold-divider {
+    width: 140px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 1.8rem auto;
+    animation: fadeUp 1.2s 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Celebration badge */
+  .eid-badge {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 0.7rem 2rem;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    animation: fadeUp 1.2s 0.7s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .eid-badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(201,147,58,0.08);
+  }
+
+  /* ---- ORNAMENT ---- */
+  .ornament-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 0;
+    color: var(--gold);
+    opacity: 0.5;
+    font-size: 1.2rem;
+    letter-spacing: 0.5rem;
+    position: relative;
+    z-index: 1;
+    background: #0d0508;
+  }
+  .ornament-row .line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--rose-light), transparent); max-width: 200px; opacity: 0.4; }
+
+  /* ---- SECTION SHARED ---- */
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+  }
+  .section-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-top: 0.5rem;
+    opacity: 0.8;
+  }
+
+  /* ---- DUAS ---- */
+  #duas {
+    padding: 6rem 2rem;
+    background: linear-gradient(to bottom, #0d0508, #1a0a10 50%, #0d0508);
+  }
+
+  .duas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .dua-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,147,58,0.2);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .dua-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--rose-light), transparent);
+  }
+  .dua-card:hover { border-color: rgba(196,86,106,0.4); transform: translateY(-4px); }
+
+  .dua-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    text-align: right;
+    direction: rtl;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .dua-transliteration { font-style: italic; color: var(--teal-light); font-size: 0.95rem; margin-bottom: 0.75rem; opacity: 0.9; }
+  .dua-translation { color: var(--cream-dark); font-size: 1rem; line-height: 1.6; opacity: 0.8; }
+  .dua-occasion {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--rose-light);
+    text-transform: uppercase;
+    border: 1px solid rgba(196,86,106,0.35);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+  }
+
+  /* ---- FEASTS ---- */
+  #feast {
+    padding: 6rem 2rem;
+    background: linear-gradient(to bottom, #0d0508, #150810);
+  }
+
+  .feast-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (max-width: 680px) { .feast-inner { grid-template-columns: 1fr; } }
+
+  .feast-text h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .feast-text p { color: var(--cream-dark); font-size: 1.1rem; line-height: 1.8; opacity: 0.85; margin-bottom: 1rem; }
+
+  .feast-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .feast-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    border-left: 2px solid var(--rose-light);
+    transition: background 0.3s;
+  }
+  .feast-item:hover { background: rgba(255,255,255,0.07); }
+  .feast-icon { font-size: 1.5rem; }
+  .feast-name { font-size: 1rem; color: var(--cream); }
+  .feast-desc { font-size: 0.85rem; color: var(--teal-light); opacity: 0.85; font-style: italic; }
+
+  /* ---- TRADITIONS ---- */
+  #traditions {
+    padding: 6rem 2rem;
+    background: linear-gradient(to bottom, #150810, #0d0508);
+  }
+
+  .traditions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .tradition-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,147,58,0.15);
+    border-radius: 14px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .tradition-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--rose-light), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .tradition-card:hover { transform: translateY(-5px); border-color: rgba(196,86,106,0.3); }
+  .tradition-card:hover::after { opacity: 1; }
+
+  .tradition-icon { font-size: 2rem; display: block; margin-bottom: 1rem; }
+  .tradition-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+  .tradition-desc { font-size: 0.95rem; color: var(--cream-dark); opacity: 0.8; line-height: 1.6; }
+
+  /* ---- GREETINGS ---- */
+  #greetings {
+    padding: 6rem 2rem 8rem;
+    background: radial-gradient(ellipse at 50% 100%, #3b1020 0%, #0d0508 70%);
+    text-align: center;
+  }
+
+  .greeting-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+
+  .greeting-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,147,58,0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 260px;
+    flex: 1 1 220px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .greeting-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(122,37,53,0.2);
+  }
+  .greeting-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--rose-light), transparent);
+  }
+  .greeting-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.7rem;
+    color: var(--gold-light);
+    direction: rtl;
+    display: block;
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+  }
+  .greeting-english { font-size: 0.95rem; color: var(--cream-dark); opacity: 0.8; font-style: italic; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #080305;
+    text-align: center;
+    padding: 2.5rem;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--rose-light);
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+
+  /* ---- SCROLL REVEAL ---- */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="confetti"></canvas>
+
+<nav>
+  <a href="#hero">Home</a>
+  <a href="#duas">Duas</a>
+  <a href="#feast">Feast</a>
+  <a href="#traditions">Traditions</a>
+  <a href="#greetings">Greetings</a>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section id="hero">
+
+  <!-- Hanging lanterns SVG -->
+  <div class="lanterns">
+    <svg class="lantern" width="40" height="80" viewBox="0 0 40 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="0" x2="20" y2="10" stroke="#c9933a" stroke-width="1"/>
+      <rect x="8" y="10" width="24" height="40" rx="12" fill="#c4566a" opacity="0.85"/>
+      <rect x="12" y="10" width="4" height="40" rx="2" fill="rgba(255,220,150,0.15)"/>
+      <rect x="20" y="10" width="4" height="40" rx="2" fill="rgba(255,220,150,0.1)"/>
+      <rect x="6" y="10" width="28" height="4" rx="2" fill="#e8c068"/>
+      <rect x="6" y="46" width="28" height="4" rx="2" fill="#e8c068"/>
+      <ellipse cx="20" cy="54" rx="8" ry="5" fill="#c9933a" opacity="0.7"/>
+      <circle cx="20" cy="30" r="6" fill="rgba(255,220,100,0.25)"/>
+    </svg>
+    <svg class="lantern" width="50" height="95" viewBox="0 0 50 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="25" y1="0" x2="25" y2="12" stroke="#c9933a" stroke-width="1"/>
+      <rect x="8" y="12" width="34" height="52" rx="17" fill="#7a2535" opacity="0.9"/>
+      <rect x="14" y="12" width="5" height="52" rx="2.5" fill="rgba(255,220,150,0.12)"/>
+      <rect x="25" y="12" width="5" height="52" rx="2.5" fill="rgba(255,220,150,0.08)"/>
+      <rect x="6" y="12" width="38" height="5" rx="2.5" fill="#e8c068"/>
+      <rect x="6" y="59" width="38" height="5" rx="2.5" fill="#e8c068"/>
+      <ellipse cx="25" cy="68" rx="10" ry="6" fill="#c9933a" opacity="0.7"/>
+      <circle cx="25" cy="38" r="8" fill="rgba(255,200,80,0.2)"/>
+    </svg>
+    <svg class="lantern" width="40" height="80" viewBox="0 0 40 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="0" x2="20" y2="10" stroke="#c9933a" stroke-width="1"/>
+      <rect x="8" y="10" width="24" height="40" rx="12" fill="#c9933a" opacity="0.8"/>
+      <rect x="14" y="10" width="4" height="40" rx="2" fill="rgba(255,220,150,0.15)"/>
+      <rect x="6" y="10" width="28" height="4" rx="2" fill="#e8c068"/>
+      <rect x="6" y="46" width="28" height="4" rx="2" fill="#e8c068"/>
+      <ellipse cx="20" cy="54" rx="8" ry="5" fill="#c9933a" opacity="0.7"/>
+      <circle cx="20" cy="30" r="6" fill="rgba(255,220,100,0.2)"/>
+    </svg>
+  </div>
+
+  <p class="arabic-title">عيد مبارك</p>
+  <p class="hero-subtitle">Eid al-Fitr 1447 · 2026</p>
+  <div class="gold-divider"></div>
+  <p class="hero-tagline">May the joy of Eid fill your heart, the blessings of Allah surround your home, and the warmth of this celebration bring peace to all you love.</p>
+  <div class="eid-badge">✦ &nbsp; Eid Mubarak &nbsp; ✦ &nbsp; عيد سعيد &nbsp; ✦</div>
+</section>
+
+<!-- Ornament -->
+<div class="ornament-row">
+  <div class="line"></div>
+  <span>✦</span><span>✧</span><span>✦</span>
+  <div class="line"></div>
+</div>
+
+<!-- ====== DUAS ====== -->
+<section id="duas">
+  <div class="section-header reveal">
+    <p class="section-title">Eid Duas & Takbeer</p>
+    <p class="section-arabic">أدعية العيد والتكبير</p>
+  </div>
+
+  <div class="duas-grid">
+
+    <div class="dua-card reveal">
+      <div class="dua-arabic">اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْد</div>
+      <div class="dua-transliteration">Allahu Akbar, Allahu Akbar, La ilaha illallah, Wallahu Akbar, Allahu Akbar, Walillahil hamd</div>
+      <div class="dua-translation">Allah is the Greatest, Allah is the Greatest, there is no god but Allah; Allah is the Greatest, Allah is the Greatest, and to Allah belongs all praise.</div>
+      <span class="dua-occasion">Takbeer of Eid</span>
+    </div>
+
+    <div class="dua-card reveal">
+      <div class="dua-arabic">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div>
+      <div class="dua-transliteration">Taqabbalallahu minna wa minkum</div>
+      <div class="dua-translation">May Allah accept (good deeds) from us and from you.</div>
+      <span class="dua-occasion">Eid Greeting</span>
+    </div>
+
+    <div class="dua-card reveal">
+      <div class="dua-arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ وَعَطَائِكَ</div>
+      <div class="dua-transliteration">Allahumma inni as'aluka min fadhlika wa 'ata'ik</div>
+      <div class="dua-translation">O Allah, I ask You from Your bounty and Your giving.</div>
+      <span class="dua-occasion">Day of Eid</span>
+    </div>
+
+    <div class="dua-card reveal">
+      <div class="dua-arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+      <div class="dua-transliteration">Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar</div>
+      <div class="dua-translation">Our Lord, give us good in this world and good in the next world, and protect us from the punishment of the Fire.</div>
+      <span class="dua-occasion">General Eid Supplication</span>
+    </div>
+
+    <div class="dua-card reveal">
+      <div class="dua-arabic">اللَّهُمَّ تَقَبَّلْ صِيَامَنَا وَقِيَامَنَا وَاجْعَلْنَا مِنَ الْعُتَقَاءِ مِنَ النَّارِ</div>
+      <div class="dua-transliteration">Allahumma taqabbal siyamana wa qiyamana waj'alna minal 'utaqa'i minan-nar</div>
+      <div class="dua-translation">O Allah, accept our fasting and our night prayers, and make us among those freed from the Fire.</div>
+      <span class="dua-occasion">End of Ramadan</span>
+    </div>
+
+    <div class="dua-card reveal">
+      <div class="dua-arabic">كُلُّ عَامٍ وَأَنْتُمْ بِخَيْر</div>
+      <div class="dua-transliteration">Kullu 'amin wa antum bi-khayr</div>
+      <div class="dua-translation">May you be well every year — wishing you goodness and blessings all year long.</div>
+      <span class="dua-occasion">Eid Blessing</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====== FEAST ====== -->
+<section id="feast">
+  <div class="section-header reveal">
+    <p class="section-title">The Eid Feast</p>
+    <p class="section-arabic">مائدة العيد</p>
+  </div>
+
+  <div class="feast-inner">
+    <div class="feast-text reveal">
+      <h2>A Table of Celebration</h2>
+      <p>Eid al-Fitr is a day of immense joy — after a month of fasting and devotion, Allah blesses us with a feast of gratitude and togetherness. The Prophet ﷺ encouraged Muslims to eat before the Eid prayer, traditionally with an odd number of dates.</p>
+      <p>Fill your table with the foods of your heritage, share generously with neighbours, and remember those in need through Zakat al-Fitr.</p>
+    </div>
+
+    <ul class="feast-list reveal">
+      <li class="feast-item">
+        <span class="feast-icon">🌙</span>
+        <div>
+          <div class="feast-name">Dates (before Salah)</div>
+          <div class="feast-desc">Sunnah — eat an odd number before the Eid prayer</div>
+        </div>
+      </li>
+      <li class="feast-item">
+        <span class="feast-icon">🍚</span>
+        <div>
+          <div class="feast-name">Biryani</div>
+          <div class="feast-desc">Celebratory fragrant rice, the heart of the Eid table</div>
+        </div>
+      </li>
+      <li class="feast-item">
+        <span class="feast-icon">🥩</span>
+        <div>
+          <div class="feast-name">Mutton Curry</div>
+          <div class="feast-desc">Slow-cooked, richly spiced — a festive staple</div>
+        </div>
+      </li>
+      <li class="feast-item">
+        <span class="feast-icon">🥛</span>
+        <div>
+          <div class="feast-name">Sheer Khurma</div>
+          <div class="feast-desc">Vermicelli milk pudding with dates and rose water</div>
+        </div>
+      </li>
+      <li class="feast-item">
+        <span class="feast-icon">🍯</span>
+        <div>
+          <div class="feast-name">Baklava & Sweets</div>
+          <div class="feast-desc">Honey-soaked pastry to sweeten the celebration</div>
+        </div>
+      </li>
+      <li class="feast-item">
+        <span class="feast-icon">🫖</span>
+        <div>
+          <div class="feast-name">Kahwa / Chai</div>
+          <div class="feast-desc">Cardamom tea shared with family and guests</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====== TRADITIONS ====== -->
+<section id="traditions">
+  <div class="section-header reveal">
+    <p class="section-title">Eid Traditions</p>
+    <p class="section-arabic">تقاليد العيد</p>
+  </div>
+
+  <div class="traditions-grid">
+    <div class="tradition-card reveal">
+      <span class="tradition-icon">🌅</span>
+      <div class="tradition-title">Eid Prayer</div>
+      <div class="tradition-desc">Offer Salat al-Eid in congregation in the morning — a communal act of gratitude and unity.</div>
+    </div>
+    <div class="tradition-card reveal">
+      <span class="tradition-icon">💝</span>
+      <div class="tradition-title">Zakat al-Fitr</div>
+      <div class="tradition-desc">Give Fitrana before the Eid prayer — ensuring every Muslim can celebrate with joy.</div>
+    </div>
+    <div class="tradition-card reveal">
+      <span class="tradition-icon">👘</span>
+      <div class="tradition-title">New Clothes</div>
+      <div class="tradition-desc">Wear your finest or new clothing — a symbol of renewal and the blessings of the month.</div>
+    </div>
+    <div class="tradition-card reveal">
+      <span class="tradition-icon">💌</span>
+      <div class="tradition-title">Eidi (Gifts)</div>
+      <div class="tradition-desc">Exchange gifts and give Eidi to children — spreading joy through generosity.</div>
+    </div>
+    <div class="tradition-card reveal">
+      <span class="tradition-icon">🤝</span>
+      <div class="tradition-title">Visit Family</div>
+      <div class="tradition-desc">Strengthen the bonds of kinship — visit relatives, embrace loved ones, mend relationships.</div>
+    </div>
+    <div class="tradition-card reveal">
+      <span class="tradition-icon">🌹</span>
+      <div class="tradition-title">Perfume & Ghusl</div>
+      <div class="tradition-desc">Perform ghusl and apply perfume before the Eid prayer — the Sunnah of purification.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== GREETINGS ====== -->
+<section id="greetings">
+  <div class="section-header reveal">
+    <p class="section-title">Eid Greetings</p>
+    <p class="section-arabic">تهاني العيد</p>
+  </div>
+
+  <div class="greeting-cards">
+    <div class="greeting-card reveal">
+      <span class="greeting-arabic">عيد مبارك</span>
+      <span class="greeting-english">Eid Mubarak — Blessed Eid</span>
+    </div>
+    <div class="greeting-card reveal">
+      <span class="greeting-arabic">عيد سعيد</span>
+      <span class="greeting-english">Eid Sa'id — Happy Eid</span>
+    </div>
+    <div class="greeting-card reveal">
+      <span class="greeting-arabic">تقبل الله منا ومنكم</span>
+      <span class="greeting-english">May Allah accept from us and from you</span>
+    </div>
+    <div class="greeting-card reveal">
+      <span class="greeting-arabic">كل عام وأنتم بخير</span>
+      <span class="greeting-english">May you be well every year</span>
+    </div>
+    <div class="greeting-card reveal">
+      <span class="greeting-arabic">أعادَهُ الله علينا باليُمن والبركات</span>
+      <span class="greeting-english">May Allah return it to us with goodness and blessings</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 &nbsp;✦&nbsp; Eid Mubarak &nbsp;✦&nbsp; عيد مبارك &nbsp;✦&nbsp; Made with joy & gratitude
+</footer>
+
+<script>
+// ---- STARFIELD ----
+(function() {
+  const c = document.getElementById('stars');
+  const ctx = c.getContext('2d');
+  let stars = [];
+  function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+  function initStars() {
+    stars = [];
+    for (let i = 0; i < 180; i++) {
+      stars.push({
+        x: Math.random() * c.width,
+        y: Math.random() * c.height,
+        r: Math.random() * 1.2 + 0.2,
+        a: Math.random() * 0.7 + 0.1,
+        speed: Math.random() * 0.007 + 0.002,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, c.width, c.height);
+    stars.forEach(s => {
+      const alpha = s.a * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(232,192,104,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  resize();
+  initStars();
+  window.addEventListener('resize', () => { resize(); initStars(); });
+  requestAnimationFrame(draw);
+})();
+
+// ---- CONFETTI ----
+(function() {
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+  const colors = ['#e8c068','#c9933a','#c4566a','#7a2535','#f5d0d8','#fff8e7','#4db8b8'];
+  const particles = [];
+
+  for (let i = 0; i < 120; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 8 + 3,
+      h: Math.random() * 4 + 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.08,
+      speed: Math.random() * 1.5 + 0.5,
+      drift: (Math.random() - 0.5) * 0.8,
+      opacity: Math.random() * 0.7 + 0.3
+    });
+  }
+
+  let active = true;
+  let startTime = Date.now();
+
+  function drawConfetti() {
+    if (!active) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const elapsed = (Date.now() - startTime) / 1000;
+
+    particles.forEach(p => {
+      p.y += p.speed;
+      p.x += p.drift;
+      p.rot += p.rotSpeed;
+      if (p.y > canvas.height + 20) {
+        p.y = -10;
+        p.x = Math.random() * canvas.width;
+      }
+      ctx.save();
+      ctx.globalAlpha = p.opacity;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+
+    if (elapsed > 8) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      active = false;
+      return;
+    }
+    requestAnimationFrame(drawConfetti);
+  }
+  drawConfetti();
+})();
+
+// ---- SCROLL REVEAL ----
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
